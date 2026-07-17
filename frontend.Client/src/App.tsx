@@ -4,8 +4,41 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
-function App() {
+ function App() {
   const [count, setCount] = useState(0)
+
+  const [status, setStatus] = useState("/api/Health :Not called")
+
+  const [statusTimes, setStatusTimes] = useState(0)
+
+
+  function callApiHealth()
+  {
+
+      setStatusTimes((statusTimes) => statusTimes += 1);
+
+      fetch("http://localhost:5100/api/health")
+      .then((res) => {
+        if(res.status == 200)
+            setStatus((status) => "api/health : is Ok");
+        
+          return res;
+      }, (other) => {
+        //rejected branch
+          console.log(`other:: ${other}`);
+          return res;
+      })
+      .then((res) => {
+          if(res.status == 404)
+            setStatus((status) => "api/health : is not Exists");
+      })
+      .catch((res) => {
+
+            setStatus((status) => `barfed::\n ${JSON.stringify(status)}`);
+          console.log(res);
+      });
+
+  }
 
   return (
     <>
@@ -27,6 +60,9 @@ function App() {
           onClick={() => setCount((count) => count + 1)}
         >
           Count is {count}
+        </button>
+        <button clasName="counter" onClick={callApiHealth}>
+            <p>{status} called {statusTimes}</p>
         </button>
       </section>
 
