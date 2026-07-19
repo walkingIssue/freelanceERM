@@ -10,8 +10,8 @@
 
 A freelancer can:
 
-1. create a client and project;
-2. connect a GitHub repository;
+1. create a client and project; 
+2. connect a GitHub repository; 
 3. import completed development activity;
 4. turn that activity into a reviewed client update;
 5. attach approved time and show budget consumption;
@@ -82,28 +82,28 @@ It serves both sides of the platform and removes a real administrative ceremony.
 
 ### Backend
 
-- .NET 10 / ASP.NET Core 10
-- Minimal APIs
-- EF Core 10
-- PostgreSQL
-- Feature-folder vertical slices
-- ASP.NET Core Identity
-- Cookie authentication
-- Magic-link client sessions
-- One hosted background worker for scheduled reminders
-- OpenAPI
-- xUnit + integration tests + Testcontainers
+- .NET 10 / ASP.NET Core 10                             x
+- Minimal APIs                                          x
+- EF Core 10                                            l
+- PostgreSQL                                            x
+- Feature-folder vertical slices                        x
+- ASP.NET Core Identity                                 -> next
+- Cookie authentication                                 -> next
+- Magic-link client sessions                            l
+- One hosted background worker for scheduled reminders  l
+- OpenAPI                                               -> next
+- xUnit + integration tests + Testcontainers            l 
 
 ### Frontend
 
-- React 19 + TypeScript
-- Vite 8
-- TanStack Router
-- TanStack Query
-- Tailwind CSS 4
-- shadcn/ui
-- React Hook Form + Zod
-- Vitest + Playwright
+- React 19 + TypeScript                                 x
+- Vite 8                                                x
+- TanStack Router                                       x
+- TanStack Query                                        x
+- Tailwind CSS 4                                        l
+- shadcn/ui                                             l
+- React Hook Form + Zod                                 l
+- Vitest + Playwright                                   l
 
 ### Initial external providers
 

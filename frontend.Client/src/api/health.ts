@@ -21,18 +21,23 @@ const api = async (endpoint :string, method :string | null) => {
     const response = await fetch(`http:/localhost:5100/${endpoints[endpoint]}`,
     { method: normalizeMethod(method ?? "GET")});
 
+    if(response.status == 304)
+        return new Promise<HealthResponse>({
+            status: "nominal"
+        });
+
     if(!response.ok)
         throw new Error(
             `${endpoints[endpoint]} request failed ${response.status} ${response.statusText}`
         )
 
 
-    return response.json()
+    return response
 }
 
-export async function apiHealth(): Promise<HealthResponse>
+export function apiHealth(): Promise<HealthResponse>
 {
-    return (await api('health', 'get')) as Promise<HealthResponse>
+     return api('health', 'get');
 }
 
 

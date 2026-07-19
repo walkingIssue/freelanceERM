@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.Cors.Infrastructure;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,10 +13,21 @@ builder.Services.AddCors(opts =>
     });
 });
 
+builder.Services.AddOpenApi();
+
+builder.Services.AddHealthChecks();
+
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+    app.MapOpenApi();
+
+
+app.MapHealthChecks("api/health");
+
 app.UseCors();
+
 
 app.MapGet("/", () => "Hello World!");
 

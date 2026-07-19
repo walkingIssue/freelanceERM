@@ -11,6 +11,7 @@ export function RemoteHealth(){
                 type="button"
                 onClick={() => query.refetch()}
                 disabled={query.isFetching}
+                className="counter"
                 >
                 {
                     query.isFetching ? 
@@ -19,9 +20,11 @@ export function RemoteHealth(){
                 }
             </button>
 
-            {query.isError && (<p>Backend error: {query.error.Message}</p>)}
+            {query.isSuccess && (<p> Health checks out </p>)}
+
+            {query.isError && (<p>Backend error: {query.error.Message} </p>)}
             
-            {query.data && (<p>Backend status: {query.data.status}</p>)}
+            {query.isSuccess && query.data && (<p>Backend status: {query.data.status}</p>)}
         </section>
     )
 }
