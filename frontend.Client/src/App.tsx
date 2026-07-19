@@ -3,8 +3,9 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import { RemoteHealth } from './components/RemoteHealth.tsx' 
 
- function App() {
+function App() {
   const [count, setCount] = useState(0)
 
   const [status, setStatus] = useState("/api/Health :Not called")
@@ -61,9 +62,13 @@ import './App.css'
         >
           Count is {count}
         </button>
-        <button clasName="counter" onClick={callApiHealth}>
+        <button className="counter" onClick={callApiHealth}>
             <p>{status} called {statusTimes}</p>
         </button>
+        <button className="counter">
+            Call api through tanstack
+        </button>
+        <RemoteHealth/>
       </section>
 
       <div className="ticks"></div>
