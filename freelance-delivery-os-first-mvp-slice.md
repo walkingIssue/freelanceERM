@@ -10,14 +10,37 @@
 
 A freelancer can:
 
-1. create a client and project; 
-2. connect a GitHub repository; 
-3. import completed development activity;
-4. turn that activity into a reviewed client update;
-5. attach approved time and show budget consumption;
-6. publish the update to a client portal;
-7. schedule a Zoom project meeting;
-8. automatically prepare the agenda, context, invitation, and reminder.
+1. #### create a client and project;
+
+- [`(Project)`](class)
+
+2. #### connect a GitHub repository; 
+
+- [`(EvidenceTrace)`](class)
+
+3. #### import completed development activity;
+
+- [`(Not sure)`]
+
+4. #### turn that activity into a reviewed client update;
+
+- [`(EvidenceProjection)`](class)
+
+5. #### attach approved time and show budget consumption;
+
+- [`(Not sure)`]
+
+6. #### publish the update to a client portal;
+
+- [`(PublicationEvent)`](class)
+
+7. #### schedule a Zoom project meeting;
+
+- [`(CommitmentEvent)`](class)
+
+8. #### automatically prepare the agenda, context, invitation, and reminder.
+
+- [`(DistilledTrace)`](class)
 
 This is the first slice because it proves the complete product thesis:
 
